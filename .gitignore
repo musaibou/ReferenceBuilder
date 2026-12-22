@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.doc*
+*.sqlite*
+*.db*
+ReferenceBuilder-Backups/
+ReferenceBuilder-*.html
+*.zip
+.env
+Thumbs.db
