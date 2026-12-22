@@ -3,9 +3,9 @@ from tkinter import filedialog as files, messagebox as msg, ttk
 import threading,queue,sys,os,sqlite3,tempfile
 from pathlib import Path
 import engine as e
-nav='#14263B';tile='#213750';ink='#142940';dim='#586D80';sea='#007863';bg='#F3F6F8';white='#FFFFFF';mint='#7BE2C4'
+nav='#1A2E78';tile='#30488A';ink='#172343';dim='#506071';sea='#456014';bg='#F6F8F4';white='#FFFFFF';mint='#DDEBC0';gold='#FFDB58'
 r=tk.Tk()
-r.title('Reference Builder   /   Desktop 1.6.5')
+r.title('Reference Builder   /   Desktop 1.6.9')
 r.geometry('%dx%d'%(min(1130,r.winfo_screenwidth()-50),min(735,r.winfo_screenheight()-90)))
 r.minsize(810,535)
 r.configure(bg=bg)
@@ -15,10 +15,15 @@ def box(parent,color=None,**kw):
     return tk.Frame(parent,bg=color or parent['bg'],**kw)
 def label(parent,text,size=14,color=ink,strong=False,**kw):
     return tk.Label(parent,text=text,font=font(size,strong),fg=color,bg=parent['bg'],anchor='w',justify='left',**kw)
+olive='#6B8E23'
 def btn(parent,title,command,color=sea,fg=white):
-    b=tk.Button(parent,text=title,command=command,font=font(14,True),bg=color,fg=fg,activebackground='#146457',activeforeground=white,disabledforeground='#8898A7',cursor='hand2',relief='flat',bd=0,highlightthickness=0,pady=9,padx=14)
-    b.bind('<Enter>',lambda _:b.configure(bg='#136A5C' if color==sea else '#354F6B'))
-    b.bind('<Leave>',lambda _:b.configure(bg=color))
+    b=tk.Button(parent,text=title,command=command,font=font(14,True),bg=color,fg=fg,activebackground='#122359',activeforeground=white,disabledforeground='#556279',cursor='hand2',relief='flat',bd=0,highlightthickness=0,pady=9,padx=14)
+    def paint(hover=False):
+        hot='#FFE88E' if color==gold else '#3C5697'
+        b.configure(bg='#E0E5EA' if str(b['state'])=='disabled' else hot if hover else color)
+    b.paint=paint
+    b.bind('<Enter>',lambda _:paint(True))
+    b.bind('<Leave>',lambda _:paint())
     return b
 def heading(parent,t):
     label(parent,t,13,mint,True).pack(fill='x',pady=(16,5))
@@ -40,11 +45,12 @@ def controls():
     failed=sum(row[1]=='要再取得' for row in rows) if blob and not pending else 0
     start.config(state='normal' if (pending or failed) and not busy else 'disabled',
                  text=f'失敗分を再取得（{failed}件）' if failed else '文献を取得    →')
+    for button in (new,opendb,revise,saveas,save,viewbutton,start):button.paint()
     active=pending[0] if pending else path
     source.config(text=('DB   '+prior.name if prior else ('新規作成' if active else '改訂時は DB → Word の順で選択'))+('\nWord   '+active.name if active else ''))
 def failure(kind,err,tb):
     import traceback
-    msg.showerror('Reference Builder 1.6.5', ''.join(traceback.format_exception(kind,err,tb))[-1100:],parent=r)
+    msg.showerror('Reference Builder 1.6.9', ''.join(traceback.format_exception(kind,err,tb))[-1100:],parent=r)
 r.report_callback_exception=failure
 def revise_word(event=None):
     if busy:return
@@ -190,34 +196,39 @@ def selected(_):
         detail['text']=f'{n:02}    {k}    [[{t}]]\n{s}'
 side=box(r,nav,width=274);side.pack(side='left',fill='y');side.pack_propagate(False)
 rail=box(side);rail.pack(fill='both',expand=True,padx=21,pady=19)
-label(rail,'R   /   B       D E S K T O P',13,mint,True).pack(fill='x')
+brand=tk.Canvas(rail,height=26,bg=nav,highlightthickness=0,bd=0)
+brand.pack(fill='x')
+brand.create_polygon(0,0,26,0,0,26,fill=olive,outline='')
+brand.create_polygon(15,26,26,15,26,26,fill=gold,outline="")
+brand.create_text(34,13,text='R  /  B     D E S K T O P',fill=white,font=font(12,True),anchor='w')
 label(rail,'Reference Builder',24,white,True).pack(fill='x',pady=(3,8))
 heading(rail,'はじめる')
-new=btn(rail,'Word から新規作成',lambda:choose(False),tile);new.pack(fill='x')
+new=btn(rail,'Word から新規作成',lambda:choose(False),gold,ink);new.pack(fill='x')
 opendb=btn(rail,'DB を開く',load,tile);opendb.pack(fill='x',pady=6)
 source=label(rail,'',12,white,wraplength=215,height=3);source.pack(fill='x')
 revise=btn(rail,'改訂 Word を選択',revise_word,tile);revise.pack(fill='x')
 heading(rail,'NCBI 連絡先   ·   PMID 用')
 email=tk.Entry(rail,font=font(14),bg=white,fg=ink,relief='flat');email.pack(fill='x',ipady=7)
-label(rail,'PMIDとメールはNCBIへ、DOIは\nCrossref・DataCiteへ照会します。\n原稿本文はPC内で処理します。',12,'#C1CDDA').pack(fill='x',pady=12)
-start=btn(rail,'文献を取得    →',work);start.pack(side='bottom',fill='x');start['state']='disabled'
+label(rail,'PMIDとメールはNCBIへ、DOIは\nCrossref・DataCiteへ照会します。\n原稿本文はPC内で処理します。',12,'#FFFFFF').pack(fill='x',pady=12)
+start=btn(rail,'文献を取得    →',work,gold,ink);start.pack(side='bottom',fill='x');start['state']='disabled'
 main=box(r);main.pack(fill='both',expand=True,padx=22,pady=20)
 top=box(main);top.pack(fill='x')
 saveas=btn(top,'別名で保存',lambda:save_db(True),tile)
-save=btn(top,'SQLite を保存',save_db,nav);save.pack(side='right');save['state']='disabled'
-viewbutton=btn(top,'文献一覧を見る',view);viewbutton.pack(side='right',padx=7)
+save=btn(top,'SQLite を保存',save_db,gold,ink);save.pack(side='right');save['state']='disabled'
+viewbutton=btn(top,'文献一覧を見る',view,nav,white);viewbutton.pack(side='right',padx=7)
 label(top,'引用文献',25,ink,True).pack(side='left')
 cards=box(main);cards.pack(fill='x',pady=14)
-for j,(title,color) in enumerate([('引用箇所',ink),('文献候補',sea),('手入力','#986019'),('要再取得','#B83D45')]):
+for j,(title,color) in enumerate([('引用箇所',ink),('文献候補',sea),('手入力','#815506'),('要再取得','#B83D45')]):
     cards.columnconfigure(j,weight=1,uniform='m')
-    c=box(cards,white);c.grid(column=j,row=0,sticky='ew',padx=(0,7 if j<3 else 0))
+    c=box(cards,'#FFF9DF' if j==2 else white);c.grid(column=j,row=0,sticky='ew',padx=(0,7 if j<3 else 0))
+    tk.Frame(c,height=3,bg=(nav,olive,gold,"#A7B49A")[j]).pack(fill="x")
     label(c,title,13,dim,True).pack(fill='x',padx=13,pady=(7,0))
     m=label(c,'0',25,color,True);m.pack(fill='x',padx=13,pady=(0,5));metrics.append(m)
 style=ttk.Style();style.theme_use('clam')
 style.configure('Treeview',rowheight=38,background=white,foreground=ink,font=font(14),borderwidth=0)
-style.configure('Treeview.Heading',background='#DFE9ED',foreground=ink,font=font(13,True),relief='flat',padding=6)
-style.map('Treeview',background=[('selected','#D4F2EB')],foreground=[('selected',ink)])
-style.configure('Horizontal.TProgressbar',background=sea,troughcolor='#DEE7EB',borderwidth=0)
+style.configure('Treeview.Heading',background='#E7EEDC',foreground=ink,font=font(13,True),relief='flat',padding=6)
+style.map('Treeview',background=[('selected','#FFF0AE')],foreground=[('selected',ink)])
+style.configure('Horizontal.TProgressbar',background=olive,troughcolor='#E4EAD9',borderwidth=0)
 status=label(main,'Word から新規作成、または保存済みのDBを開いてください',13,dim);status.pack(side='bottom',fill='x',pady=(6,0))
 bar=ttk.Progressbar(main);bar.pack(side='bottom',fill='x',pady=(10,0))
 detail=label(main,'行を選択すると詳細が表示されます',13,dim,height=4)
@@ -226,7 +237,7 @@ panel=box(main,white);panel.pack(fill='both',expand=True)
 tree=ttk.Treeview(panel,columns=('n','k','t'),show='headings',selectmode='browse')
 for col,t,w in [('n','No.',55),('k','状態',96),('t','原稿内の表記  /  タイトル',260)]:
     tree.heading(col,text=t,anchor='w');tree.column(col,width=w,stretch=col=='t')
-for tag,fg in [('手入力','#91530D'),('要再取得','#AD2739'),('取得',sea),('再利用',sea)]:tree.tag_configure(tag,foreground=fg)
+for tag,fg in [('手入力','#815506'),('要再取得','#AD2739'),('取得',sea),('再利用',sea)]:tree.tag_configure(tag,foreground=fg)
 scroll=ttk.Scrollbar(panel,command=tree.yview);scroll.pack(side='right',fill='y')
 tree.configure(yscrollcommand=scroll.set);tree.pack(fill='both',expand=True);tree.bind('<<TreeviewSelect>>',selected)
 empty=box(panel,white);empty.place(relx=.48,rely=.56,anchor='center')

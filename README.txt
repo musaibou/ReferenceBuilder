@@ -1,4 +1,4 @@
-Reference Builder Desktop 1.6.5  |  Windows  |  PMID・DOI 対応
+Reference Builder Desktop 1.6.9 Olive  |  Windows  |  PMID・DOI 対応
 ZIPを右クリックし「すべて展開」。展開したフォルダの Start.cmd をダブルクリック。
 Python 3.11以降の通常版（Tk・SQLite付き）を使用。外部パッケージ、VirtualBox、SSHは不要。
 Pythonがない場合、公式ダウンロードページを開きます。Windows installer (64-bit) を選択し、

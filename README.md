@@ -1,9 +1,12 @@
 # Reference Builder
 
-**Windows · Python 3.11+ · SQLite · v1.6.5**  
-[Download v1.6.5](https://github.com/musaibou/ReferenceBuilder/releases/tag/v1.6.5) · [MIT License](LICENSE) · [日本語の説明](#日本語)
+**Windows · Python 3.11+ · SQLite · v1.6.9**  
+[Download v1.6.9](https://github.com/musaibou/ReferenceBuilder/releases/tag/v1.6.9) · [MIT License](LICENSE) · [日本語の説明](#日本語)
 
 Write citations directly in Word and keep one portable reference database per manuscript. Reference Builder reads a .docx file, retrieves metadata for PMIDs and DOIs, and saves the results in SQLite. The desktop interface is in Japanese.
+
+> Screenshots show v1.6.5. Version 1.6.9 uses a navy, olive and yellow palette.  
+> 画像は v1.6.5 のものです。v1.6.9 ではネイビー、オリーブ、イエローの配色に変更しました。
 
 ![Reference Builder showing 71 citation locations and 51 references](rb-main.webp)
 
@@ -20,7 +23,7 @@ Write citations directly in Word and keep one portable reference database per ma
 
 ## Get started
 
-1. Download **ReferenceBuilder-Desktop-v1.6.5-MIT.zip** from the [release page](https://github.com/musaibou/ReferenceBuilder/releases/tag/v1.6.5) and extract all files. Install [Python for Windows](https://www.python.org/downloads/windows/) with Tcl/Tk and SQLite. No pip packages are required.
+1. Download **ReferenceBuilder-Desktop-v1.6.9-Olive.zip** from the [release page](https://github.com/musaibou/ReferenceBuilder/releases/tag/v1.6.9) and extract all files. Install [Python for Windows](https://www.python.org/downloads/windows/) with Tcl/Tk and SQLite. No pip packages are required.
 2. Double-click **Start.cmd**. Choose **Word から新規作成** and select the manuscript.
 3. Enter a contact email for new PMID lookups and click **文献を取得**. Review the results and save with **SQLite を保存**.
 <details>
@@ -56,7 +59,7 @@ Word 原稿に上の表のように引用を書き、原稿ごとに文献情報
 
 ### 使い方
 
-1. [配布ページ](https://github.com/musaibou/ReferenceBuilder/releases/tag/v1.6.5) の **Assets** から **ReferenceBuilder-Desktop-v1.6.5-MIT.zip** をダウンロードし、すべて展開します。Python 3.11 以降の通常版（Tcl/Tk・SQLite 付き）が必要です。
+1. [配布ページ](https://github.com/musaibou/ReferenceBuilder/releases/tag/v1.6.9) の **Assets** から **ReferenceBuilder-Desktop-v1.6.9-Olive.zip** をダウンロードし、すべて展開します。Python 3.11 以降の通常版（Tcl/Tk・SQLite 付き）が必要です。
 2. **Start.cmd** をダブルクリックし、**Word から新規作成** で原稿を選びます。
 3. 新しい PMID があれば連絡先メールを入力し、**文献を取得** → **SQLite を保存** と進みます。
 4. **DB を開く** からオフラインで文献を閲覧できます。改訂時は **改訂 Word を選択** から再取得し、上書きか別名保存を選べます。
