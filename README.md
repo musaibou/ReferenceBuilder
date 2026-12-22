@@ -23,12 +23,9 @@ Write citations directly in Word and keep one portable reference database per ma
 1. Download **ReferenceBuilder-Desktop-v1.6.9-Olive.zip** from the [release page](https://github.com/musaibou/ReferenceBuilder/releases/tag/v1.6.9) and extract all files. Install [Python for Windows](https://www.python.org/downloads/windows/) with Tcl/Tk and SQLite. No pip packages are required.
 2. Double-click **Start.cmd**. Choose **Word から新規作成** and select the manuscript.
 3. Enter a contact email for new PMID lookups and click **文献を取得**. Review the results and save with **SQLite を保存**.
-<details>
-<summary>Launch screen · 起動画面と入力例</summary>
+### Launch screen · 起動画面と入力例
 
 ![Start a manuscript or open an existing database](rb-start.webp)
-
-</details>
 
 ## Browse and revise
 
