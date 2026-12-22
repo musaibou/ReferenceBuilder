@@ -5,9 +5,6 @@
 
 Write citations directly in Word and keep one portable reference database per manuscript. Reference Builder reads a .docx file, retrieves metadata for PMIDs and DOIs, and saves the results in SQLite. The desktop interface is in Japanese.
 
-> Screenshots show v1.6.5. Version 1.6.9 uses a navy, olive and yellow palette.  
-> 画像は v1.6.5 のものです。v1.6.9 ではネイビー、オリーブ、イエローの配色に変更しました。
-
 ![Reference Builder showing 71 citation locations and 51 references](rb-main.webp)
 
 *71 citation locations, 51 references and 3 entries to complete by hand.  ·  引用71か所、文献候補51件、うち手入力3件。*
